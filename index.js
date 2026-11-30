@@ -35,7 +35,11 @@ async function getBuffer(sock, message) {
   return downloadMediaMessage(message, 'buffer', {}, { logger, reuploadRequest: sock.updateMediaMessage });
 }
 async function quotedMedia(sock, msg) {
-  const ctx = findMedia(msg.message)?.data?.contextInfo;
+  const current = unwrap(msg.message);
+  const ctx = current.extendedTextMessage?.contextInfo ||
+    current.imageMessage?.contextInfo ||
+    current.videoMessage?.contextInfo ||
+    current.documentMessage?.contextInfo;
   if (!ctx?.quotedMessage) return null;
   const quoted = { key: { remoteJid: msg.key.remoteJid, fromMe: false, id: ctx.stanzaId, participant: ctx.participant }, message: ctx.quotedMessage };
   const media = findMedia(quoted.message);
