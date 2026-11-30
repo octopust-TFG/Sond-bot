@@ -33,3 +33,14 @@ Configure um serviço Node.js com Node 20+, envie os arquivos deste repositório
 
 ## Limitação importante
 O WhatsApp não oferece, por esta integração, um formato oficial de figurinha com áudio incorporado. Por isso, o bot envia a figurinha e o áudio como mensagens separadas. A automação usa uma biblioteca não oficial baseada no WhatsApp Web; atualizações podem interromper a conexão e o uso pode envolver risco de restrições da conta. Use preferencialmente um número secundário e respeite os termos do WhatsApp.
+
+
+## Conectar sem QR Code (código de pareamento)
+
+1. No painel do Wispbyte, abra **Startup / Inicialização > Variáveis**.
+2. Crie a variável `PHONE_NUMBER` com o número que será conectado, em formato internacional, somente números (ex.: `5511999999999`, sem `+`, espaços ou traços).
+3. Salve e reinicie o servidor.
+4. Copie o código de pareamento exibido no Console.
+5. No WhatsApp do número informado, abra **Aparelhos conectados > Conectar aparelho > Conectar com número de telefone** e digite o código.
+
+O código é temporário e deve ser usado apenas no WhatsApp do titular. Não compartilhe o código nem a pasta `auth_info_baileys`. Depois da primeira conexão, a sessão fica salva e o bot deverá reconectar sem pedir outro código.
