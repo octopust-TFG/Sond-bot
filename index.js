@@ -114,6 +114,27 @@ async function start() {
   await fs.mkdir(TEMP_DIR, { recursive: true });
   const { state, saveCreds } = await useMultiFileAuthState(AUTH_DIR);
   const sock = makeWASocket({ auth: state, logger, printQRInTerminal: false, browser: ['Sticker Sound Bot', 'Chrome', '1.0.0'] });
+
+  // Pairing code: no QR scan is needed. Set PHONE_NUMBER in Wispbyte variables.
+  if (!state.creds.registered) {
+    const phoneNumber = String(process.env.PHONE_NUMBER || '').replace(/\\D/g, '');
+    if (!phoneNumber) {
+      console.log('Configure PHONE_NUMBER nas variáveis do Wispbyte (ex.: 5511999999999) para gerar o código de pareamento.');
+    } else {
+      setTimeout(async () => {
+        try {
+          if (!state.creds.registered) {
+            const code = await sock.requestPairingCode(phoneNumber);
+            console.log('\\nCÓDIGO DE PAREAMENTO DO WHATSAPP: ' + code + '\\n');
+            console.log('No celular: WhatsApp > Aparelhos conectados > Conectar aparelho > Conectar com número de telefone.');
+          }
+        } catch (err) {
+          console.error('Não foi possível gerar o código de pareamento:', err?.message || err);
+        }
+      }, 3000);
+    }
+  }
+
   sock.ev.on('creds.update', saveCreds);
   sock.ev.on('connection.update', ({ connection, lastDisconnect, qr }) => {
     if (qr) {
